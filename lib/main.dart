@@ -1,28 +1,31 @@
-import 'package:flutter/material.dart';
+import 'package:flutter/material.dart'; // Дизай- система от google
+import 'screens/camera_screen.dart';
 
-// 1. Точка входа.
 void main() {
-  runApp(const MyApp());
+  runApp(const MyApp());              // Запуск приложения
 }
 
-// 2. Корневой виджет приложения
-class MyApp extends StatelessWidget {
-  const MyApp({super.key});
+// виджет приложения
+class MyApp extends StatelessWidget {     // класс MyApp наследует (обладает всеми сво-ми StatelessWidget)
+  const MyApp({super.key});               // обязательный конструктор класса
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context) {    // переопределяем виджет build
     return MaterialApp(
       debugShowCheckedModeBanner: false,
-      title: 'Моё Приложение',
+      title: 'My Camera App',
 
-      // ТЕМА:
+      // ThemeData - это класс конфигурации, не Виджет.
       theme: ThemeData(
-        colorScheme: ColorScheme.fromSeed(seedColor: Colors.blue),
+        primarySwatch: Colors.blue,
         useMaterial3: true,
       ),
 
-      // ГЛАВНЫЙ ЭКРАН
-      home: const Scaffold(body: Center(child: Text('Приложение г к работе!'))),
+      // Маршрутизация
+      initialRoute: '/',
+      routes: {
+        '/': (context) => const CameraScreen(),
+      },
     );
   }
 }
